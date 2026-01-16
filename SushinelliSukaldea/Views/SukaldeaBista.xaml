@@ -1,0 +1,111 @@
+﻿<UserControl x:Class="SushinelliSukaldea.Views.SukaldeaBista"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:conv="clr-namespace:SushinelliSukaldea.Converters"
+             mc:Ignorable="d">
+
+
+    <UserControl.Resources>
+        <conv:UrlToBitmapImageConverter x:Key="UrlToBmp"/>
+
+        <!-- Item estiloa: aukeratuta dagoenean kolorea aldatzen da -->
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="RootBorder" CornerRadius="12" BorderThickness="1" BorderBrush="#DDDDDD" Background="White">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="RootBorder" Property="Background" Value="#DFF7DF"/>
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#2E7D32"/>
+                                <Setter TargetName="RootBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#999999"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Scroll + 5 zutabe -->
+        <Border Grid.Row="0" Padding="10" Background="#F5F5F5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ListBox x:Name="PlaterakList"
+                         ItemsSource="{Binding PrestatzekoPlaterak}"
+                         SelectionMode="Multiple"
+                         BorderThickness="0"
+                         Background="Transparent">
+
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Height="210" Width="200">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="140"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Border CornerRadius="12" ClipToBounds="True" Grid.Row="0">
+                                    <Image Stretch="UniformToFill"
+                                           Source="{Binding ArgazkiaUrl, Converter={StaticResource UrlToBmp}}"/>
+                                </Border>
+
+                                <StackPanel Grid.Row="1" Margin="8,6,8,8">
+                                    <TextBlock Text="{Binding PlateraIzena}"
+                                               FontWeight="SemiBold"
+                                               FontSize="14"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding MahaiaIzena, StringFormat=Mahaia: {0}}"
+                                               Opacity="0.75"
+                                               FontSize="12"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Beheko botoia -->
+        <Border Grid.Row="1" Padding="10" Background="White" BorderThickness="1,0,0,0" BorderBrush="#E0E0E0">
+            <DockPanel LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left"
+                           VerticalAlignment="Center"
+                           Text="Aukeratu platerak eta sakatu Prestatuta"
+                           Opacity="0.75"
+                           Margin="2,0,10,0"/>
+
+                <Button DockPanel.Dock="Right"
+                        x:Name="PrestatutaBtn"
+                        Width="160"
+                        Height="42"
+                        FontWeight="SemiBold"
+                        Content="Prestatuta"
+                        Click="Prestatuta_Click"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
